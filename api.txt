@@ -1,0 +1,52 @@
+!pip install google-auth google-auth-httplib2 google-api-python-client 
+
+from google.oauth2 import service_account
+
+from googleapiclient.discovery import build
+
+# Path to JSON key file
+
+SERVICE_ACCOUNT_FILE = 'C:/Users/Sanjay/Downloads/my-project-92895-489915-
+
+c383dc7402e5.json'
+
+# Scope for Google Indexing API
+
+SCOPES = ['https://www.googleapis.com/auth/indexing']
+
+# Authenticate service account
+
+credentials = service_account.Credentials.from_service_account_file(
+
+ SERVICE_ACCOUNT_FILE, scopes=SCOPES)
+
+# Build indexing API service
+service = build('indexing', 'v3', credentials=credentials)
+
+# Sample URL
+
+url = 'https://example.com/test-page'
+
+# Request body
+
+body = {
+
+ "url": url,
+
+ "type": "URL_UPDATED"}
+
+# Display request
+
+print("\n--- Indexing Request ---")
+
+print("URL:", body["url"])
+
+print("Type:", body["type"])
+
+# Simulated response
+
+print("\n--- Simulated API Response ---")
+
+print("Status: URL_UPDATED")
+
+print("Notification Time: 2026-03-03T12:00:00Z")
